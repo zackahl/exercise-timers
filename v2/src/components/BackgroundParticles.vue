@@ -1,11 +1,8 @@
 <template>
-  <vue-particles v-if="variant != 'none'" :id="id" :particlesInit="particlesInit" :options="options" />
+  <vue-particles v-if="variant != 'none'" :id="id" :options="options" />
 </template>
 
 <script lang="ts" setup>
-import type { Engine } from "@tsparticles/engine";
-import { loadEmittersPlugin } from "@tsparticles/plugin-emitters";
-import { loadSlim } from "tsparticles-slim";
 import { PropType, computed } from "vue";
 import Animations, { AnimationVariant } from "../models/Animation";
 
@@ -19,11 +16,6 @@ const props = defineProps({
     required: true
   }
 });
-
-async function particlesInit(engine: Engine) {
-  await loadEmittersPlugin(engine);
-  await loadSlim(engine);
-}
 
 const options = computed({
   get() {
