@@ -40,7 +40,7 @@ export const initState = {
 }
 
 export const useAppStore = defineStore("app", {
-  state: () => (useStorage('settings', initState)),
+  state: (): typeof initState => useStorage('settings', initState).value,
   actions: {
     toggleMobileMenu() {
       this.mobileMenu = !this.mobileMenu;

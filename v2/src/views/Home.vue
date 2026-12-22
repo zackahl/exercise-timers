@@ -18,9 +18,9 @@
       </v-col>
       <v-col v-for="timer in timers" :key="timer.title" cols="12" md="4">
         <v-hover>
-          <template v-slot:default="{ isHovering, props }">
+          <template v-slot:default="{ props }">
             <v-card
-              v-bind:="props"
+              v-bind="props"
               class="pa-2 text-primary"
               elevation="1"
               :to="timer.link"

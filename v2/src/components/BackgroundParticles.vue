@@ -42,6 +42,7 @@ const options = computed({
     if (props.variant == "fireworks") {
       return Animations.fireworks
     }
+    return undefined
   },
   set() {},
 });
