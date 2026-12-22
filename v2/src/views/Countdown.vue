@@ -25,7 +25,7 @@
       <template v-slot:activator="{ props }">
         <v-btn
           v-blur
-          v-bind:="props"
+          v-bind="props"
           style="position: fixed; top: 65px; left: 20px"
           @click="pause(true)"
           prepend-icon="mdi-alarm"

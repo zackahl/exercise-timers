@@ -8,7 +8,7 @@
 import vuetify from './vuetify'
 import pinia from '../store'
 import router from '../router'
-import { createHead } from '@unhead/vue'
+import { createHead } from '@unhead/vue/client'
 import Particles from "vue3-particles";
 
 const head = createHead()

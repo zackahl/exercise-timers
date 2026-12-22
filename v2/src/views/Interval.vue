@@ -22,7 +22,7 @@
       <template v-slot:activator="{ props }">
         <v-btn
           v-blur
-          v-bind:="props"
+          v-bind="props"
           style="position: fixed; top: 65px; left: 20px"
           @click="pause(time.completed, true)"
           prepend-icon="mdi-timelapse"
@@ -516,13 +516,13 @@ const intervalLabels = computed({
   get() {
     var labels = [];
     if (time.numIntervals > 9) {
-      for (var i = 0; i <= time.numIntervals; i++) {
+      for (let i = 0; i <= time.numIntervals; i++) {
         labels.push(i);
         labels.push("");
         i++;
       }
     } else {
-      for (var i = 0; i <= time.numIntervals; i++) {
+      for (let i = 0; i <= time.numIntervals; i++) {
         labels.push(i);
       }
     }

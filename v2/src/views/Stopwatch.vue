@@ -116,7 +116,7 @@
       >
         <template v-slot:activator="{ props }">
           <v-btn
-            v-bind:="props"
+            v-bind="props"
             style="
               position: fixed;
               bottom: 110px;
@@ -178,7 +178,6 @@
             <v-slide-group-item
               v-for="(split, index) in stopwatch.splits"
               :key="index"
-              v-slot="{ isSelected, toggle }"
             >
               <v-chip
                 :class="['pa-2 ma-1 text-overline']"
