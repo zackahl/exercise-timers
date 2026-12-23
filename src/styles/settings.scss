@@ -4,10 +4,74 @@
  * Configures SASS variables and Vuetify overwrites
  */
 
-// https://vuetifyjs.com/features/sass-variables/`
-// @use 'vuetify/settings' with (
-//   $color-pack: false
-// );
+@use 'sass:map';
+@use './typography' as *;
+
+// https://vuetifyjs.com/features/sass-variables/
+@use 'vuetify/settings' with (
+  // Breakpoints and page widths. Keep in step with `thresholds` in plugins/vuetify.ts
+  $grid-breakpoints: ('md': 960px, 'lg': 1280px, 'xl': 1920px, 'xxl': 2560px),
+  $container-max-widths: ('md': 900px, 'lg': 1200px, 'xl': 1800px, 'xxl': 2400px),
+
+  // Text sizes
+  $utilities: (
+    "typography": (
+      property: (
+        font-size,
+        font-weight,
+        line-height,
+        letter-spacing,
+        font-family,
+        text-transform
+      ),
+      values: $flat-typography,
+    ),
+  ),
+
+  $alert-title-font-size: map.get($typography, 'h6', 'size'),
+  $alert-title-font-weight: map.get($typography, 'h6', 'weight'),
+  $alert-title-letter-spacing: map.get($typography, 'h6', 'letter-spacing'),
+  $bottom-navigation-content-font-size: map.get($typography, 'caption', 'size'),
+  $button-font-size: map.get($typography, 'button', 'size'),
+  $button-font-weight: map.get($typography, 'button', 'weight'),
+  $button-text-letter-spacing: map.get($typography, 'button', 'letter-spacing'),
+  $button-text-transform: map.get($typography, 'button', 'text-transform'),
+  $card-title-font-size: map.get($typography, 'h6', 'size'),
+  $card-title-font-weight: map.get($typography, 'h6', 'weight'),
+  $card-title-letter-spacing: map.get($typography, 'h6', 'letter-spacing'),
+  $card-title-line-height: map.get($typography, 'h6', 'line-height'),
+  $card-subtitle-font-size: map.get($typography, 'body-2', 'size'),
+  $card-subtitle-font-weight: map.get($typography, 'body-2', 'weight'),
+  $card-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $card-subtitle-line-height: map.get($typography, 'body-2', 'line-height'),
+  $card-text-font-size: map.get($typography, 'body-2', 'size'),
+  $card-text-font-weight: map.get($typography, 'body-2', 'weight'),
+  $card-text-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $card-text-line-height: map.get($typography, 'body-2', 'line-height'),
+  $card-text-text-transform: map.get($typography, 'body-2', 'text-transform'),
+  $chip-font-size: map.get($typography, "button", "size"),
+  $dialog-card-text-letter-spacing: map.get($typography, 'body-1', 'letter-spacing'),
+  $input-font-size: map.get($typography, 'body-1', 'size'),
+  $input-font-weight: map.get($typography, 'body-1', 'weight'),
+  $list-item-nav-subtitle-font-weight: map.get($typography, 'body-2', 'weight'),
+  $list-item-nav-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $list-item-subtitle-font-size: map.get($typography, 'body-2', 'size'),
+  $list-item-subtitle-font-weight: map.get($typography, 'body-2', 'weight'),
+  $list-item-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $list-item-title-font-size: map.get($typography, 'body-1', 'size'),
+  $list-item-title-font-weight: map.get($typography, 'body-1', 'weight'),
+  $list-item-title-letter-spacing: map.get($typography, 'subtitle-1', 'letter-spacing'),
+  $list-item-title-line-height: map.get($typography, 'body-1', 'line-height'),
+  $slider-thumb-label-font-size: map.get($typography, 'caption', 'size'),
+  $snackbar-font-size: map.get($typography, 'body-2', 'size'),
+  $snackbar-font-weight: map.get($typography, 'body-2', 'weight'),
+  $snackbar-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $snackbar-line-height: map.get($typography, 'body-2', 'line-height'),
+  $table-header-font-size: map.get($typography, 'caption', 'size'),
+  $table-font-size: map.get($typography, 'body-2', 'size'),
+  $icon-btn-font-size: map.get($typography, 'button', 'size'),
+  $icon-btn-font-weight: map.get($typography, 'button', 'weight'),
+);
 
 // Google Fonts & Material Icons
 @import url('https://fonts.googleapis.com/css?family=Roboto:400,900|Material+Icons');

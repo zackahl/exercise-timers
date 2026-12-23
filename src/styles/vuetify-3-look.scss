@@ -1,0 +1,70 @@
+/**
+ * src/styles/vuetify-3-look.scss
+ *
+ * Vuetify 4 changed its CSS reset and grid spacing. These rules bring back the
+ * Vuetify 3 versions so the existing layouts keep their spacing.
+ * https://vuetifyjs.com/en/getting-started/upgrade-guide/
+ */
+
+@layer vuetify-core.reset {
+  * {
+    padding: 0;
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    background-color: transparent;
+    border-style: none;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  sub,
+  sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  sub {
+    bottom: -0.25em;
+  }
+
+  sup {
+    top: -0.5em;
+  }
+}
+
+@layer vuetify-overrides {
+  .v-container.fill-height {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .v-row {
+    gap: unset;
+    margin: calc(var(--v-col-gap-y) * -0.5) calc(var(--v-col-gap-x) * -0.5);
+  }
+
+  .v-row + .v-row {
+    margin-top: calc(var(--v-col-gap-y) * 0.5);
+  }
+
+  .v-col {
+    padding: calc(var(--v-col-gap-y) * 0.5) calc(var(--v-col-gap-x) * 0.5);
+    --col-width: calc(100% * var(--v-col-size) / var(--v-col-size-columns));
+    flex-basis: var(--v-col-is-size, var(--col-width)) var(--v-col-is-auto, auto) var(--v-col-is-grow, 0);
+    max-width: var(--v-col-is-size, var(--col-width)) var(--v-col-is-auto, 100%) var(--v-col-is-grow, 100%);
+  }
+
+  .v-col:where([class*="v-col--offset-"]) {
+    margin-inline-start: calc(100% * var(--v-col-offset) / var(--v-col-size-columns));
+  }
+}
