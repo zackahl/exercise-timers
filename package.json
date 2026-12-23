@@ -16,7 +16,7 @@
     "@tsparticles/plugin-emitters": "3.9.1",
     "@tsparticles/slim": "3.9.1",
     "@tsparticles/vue3": "3.0.1",
-    "@unhead/vue": "2.1.13",
+    "@unhead/vue": "^3.5.5",
     "@vueuse/core": "^15.1.0",
     "core-js": "^3.29.0",
     "dayjs": "^1.11.10",
