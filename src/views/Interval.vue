@@ -3,6 +3,7 @@
     <!-- Toggle Time View -->
     <v-switch
       v-model="time.animation"
+      @change="($event.target as HTMLElement).blur()"
       prepend-icon="mdi-adjust"
       style="position: fixed; top: 40px; right: 10px"
       class="pa-3"
