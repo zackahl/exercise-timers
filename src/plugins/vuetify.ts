@@ -7,6 +7,7 @@
 // Styles
 import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
+import '@/styles/vuetify-3-look.scss'
 
 // Composables
 import { createVuetify } from 'vuetify'
@@ -15,6 +16,10 @@ import colors from 'vuetify/util/colors'
 
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
+  // Keep in step with $grid-breakpoints in styles/settings.scss
+  display: {
+    thresholds: { md: 960, lg: 1280, xl: 1920, xxl: 2560 },
+  },
   theme: {
     defaultTheme: 'light',
     themes: {

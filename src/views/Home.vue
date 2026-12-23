@@ -102,7 +102,6 @@
           <a
             aria-label="Sound effects provided by www.zapsplat.com"
             href="https://www.zapsplat.com"
-            style="font-size: 10px"
             class="text-primary text-caption"
             >Sound effects obtained from zapsplat.com</a
           >

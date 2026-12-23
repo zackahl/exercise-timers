@@ -31,6 +31,10 @@ export default defineConfig({
       },
     }),
   ],
+  // Prepare all Vuetify components at startup, so `pnpm dev` doesn't reload on each new page
+  optimizeDeps: {
+    include: ['vuetify', 'vuetify/components/*', 'vuetify/directives/*'],
+  },
   define: { 'process.env': {} },
   resolve: {
     alias: {
