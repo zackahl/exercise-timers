@@ -182,9 +182,7 @@
                 :label="store.display.nightMode ? 'Dark' : 'Light'"
                 :color="store.display.nightMode ? 'secondary' : 'white'"
                 @change="
-                  theme.global.name.value = theme.global.current.value.dark
-                    ? 'light'
-                    : 'dark';
+                  theme.change(theme.global.current.value.dark ? 'light' : 'dark');
                   ($event.target as HTMLElement).blur();
                 "
               >
@@ -288,7 +286,7 @@ const reset = () => {
   // Reset Display
   else if (tab === "Display") {
     store.display = initState.display;
-    theme.global.name.value = store.display.nightMode ? "dark" : "light";
+    theme.change(store.display.nightMode ? "dark" : "light");
   }
   data.value.resetKey += 1;
 };
@@ -305,7 +303,7 @@ const save = () => {
 // On component mount
 onMounted(() => {
   Howler.volume(store.audio.volume / 1000);
-  theme.global.name.value = store.display.nightMode ? "dark" : "light";
+  theme.change(store.display.nightMode ? "dark" : "light");
 });
 </script>
 
