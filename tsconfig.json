@@ -1,9 +1,7 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "target": "esnext",
     "useDefineForClassFields": true,
-    "allowSyntheticDefaultImports": true,
     "composite": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -12,14 +10,13 @@
     "jsx": "preserve",
     "sourceMap": false,
     "resolveJsonModule": true,
-    "esModuleInterop": true,
     "lib": ["esnext", "dom"],
     "types": [
       "node",
       "vuetify"
     ],
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [
