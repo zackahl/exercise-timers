@@ -37,7 +37,7 @@ const props = defineProps({
 // Assign the state props to the correct select elements
 const stateValue: WritableComputedRef<string> = computed({
   get(): string {
-    var option;
+    let option;
 
     // Global
     if (props.timer == "global") {
@@ -76,7 +76,7 @@ const stateValue: WritableComputedRef<string> = computed({
 
     return option as string;
   },
-  set(newValue: string) {},
+  set() {},
 });
 
 const data = ref({
@@ -86,7 +86,7 @@ const data = ref({
 
 const items: WritableComputedRef<string[]> = computed({
   get: function () {
-    var items = [""];
+    let items = [""];
     // if (props.audiotype === "sound") {
     //   items = data.value.sounds;
     // }
@@ -135,9 +135,7 @@ const items: WritableComputedRef<string[]> = computed({
 
     return items;
   },
-  set: function (newValue) {
-    // props.audiotype = newValue;
-  },
+  set: function () {},
 });
 
 const updateState = () => {
@@ -178,7 +176,7 @@ const updateState = () => {
 };
 
 const preview = () => {
-  var preview = new Howl({
+  const preview = new Howl({
     src: [new URL("../assets/sounds/" + data.value.currentValue + ".mp3", import.meta.url).href]
   });
   preview.play();

@@ -20,8 +20,8 @@ const app = createApp(App)
 // Custom directive called `v-blur` that prevents focus
 app.directive('blur', {
     // mounted: (el) => el.blur()
-    mounted: (el) => {
-        el.onfocus = (ev: { target: { blur: () => any; }; }) => ev.target.blur()
+    mounted: (el: HTMLElement) => {
+        el.onfocus = () => el.blur()
     }
 });
 

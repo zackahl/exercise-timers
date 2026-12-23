@@ -8,7 +8,7 @@
     "build": "vite build",
     "build-test": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --fix --ignore-path .gitignore"
+    "lint": "eslint . --fix"
   },
   "dependencies": {
     "@mdi/font": "7.0.96",
@@ -29,12 +29,13 @@
   },
   "devDependencies": {
     "@babel/types": "^7.21.4",
+    "@eslint/js": "^10.0.1",
     "@types/howler": "^2.2.11",
     "@types/node": "22.15.30",
     "@vitejs/plugin-vue": "6.1.2",
-    "@vue/eslint-config-typescript": "^11.0.0",
-    "eslint": "^8.37.0",
-    "eslint-plugin-vue": "^9.3.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
     "sass": "^1.60.0",
     "typescript": "~6.0.3",
     "unplugin-fonts": "2.1.0",

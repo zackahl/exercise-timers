@@ -516,7 +516,7 @@ const percentage = computed({
 
 const intervalLabels = computed({
   get() {
-    var labels = [];
+    const labels = [];
     if (time.numIntervals > 9) {
       for (let i = 0; i <= time.numIntervals; i++) {
         labels.push(i);
@@ -834,11 +834,13 @@ onMounted(() => {
   // Add spacebar key press event (removed automatically on unmount)
   useEventListener(document, "keydown", (event) => {
     if (event.code === "Space") {
-      totalSeconds.value <= 0
-        ? (dialog.value = true)
-        : !time.running
-        ? start()
-        : pause();
+      if (totalSeconds.value <= 0) {
+        dialog.value = true;
+      } else if (!time.running) {
+        start();
+      } else {
+        pause();
+      }
     }
   });
   // Hide hint
