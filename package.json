@@ -17,7 +17,7 @@
     "@tsparticles/slim": "3.9.1",
     "@tsparticles/vue3": "3.0.1",
     "@unhead/vue": "2.1.13",
-    "@vueuse/core": "^10.7.0",
+    "@vueuse/core": "^15.1.0",
     "core-js": "^3.29.0",
     "dayjs": "^1.11.10",
     "howler": "^2.2.4",
