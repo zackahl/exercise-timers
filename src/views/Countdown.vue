@@ -412,7 +412,7 @@ const audio = computed({
 const getTotalSeconds = () => {
   time.totalSeconds = 0;
   time.progress = 0;
-  var totalSeconds =
+  const totalSeconds =
     time.setHours * 3600 + time.setMinutes * 60 + time.setSeconds;
   time.totalSeconds = totalSeconds;
   return totalSeconds
@@ -531,11 +531,13 @@ onMounted(() => {
   // Add spacebar key press event
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space") {
-      time.totalSeconds <= 0
-        ? (dialog.value = true)
-        : !time.running
-        ? start()
-        : pause();
+      if (time.totalSeconds <= 0) {
+        dialog.value = true;
+      } else if (!time.running) {
+        start();
+      } else {
+        pause();
+      }
     }
   });
   // Hide hint

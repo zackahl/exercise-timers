@@ -279,7 +279,7 @@ const volumeChange = () => {
 // Reset to the default state
 const reset = () => {
   // Remember current tab
-  var tab = data.value.selectedTab;
+  const tab = data.value.selectedTab;
   // Reset Audio
   if (tab === "Audio") {
     store.audio = initState.audio;
@@ -296,7 +296,7 @@ const reset = () => {
 const save = () => {
   // localStorage.setItem("settings", JSON.stringify(store));
   data.value.saved.status = true;
-  var j = setTimeout(() => {
+  setTimeout(() => {
     data.value.saved.status = false;
   }, 3000);
 };
