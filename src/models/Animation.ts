@@ -12,15 +12,15 @@ export const parallax = {
     events: {
       onHover: {
         enable: true,
-        parallax: {
-          enable: true,
-          force: 20,
-          smooth: 10,
-        },
+        mode: 'parallax',
       },
       resize: true,
     },
     modes: {
+      parallax: {
+        force: 20,
+        smooth: 10,
+      },
       bubble: {
         distance: 400,
         duration: 2,
@@ -30,8 +30,13 @@ export const parallax = {
     },
   },
   particles: {
-    color: {
-      value: '#ffffff',
+    paint: {
+      fill: {
+        enable: true,
+        color: {
+          value: '#ffffff',
+        },
+      },
     },
     links: {
       color: '#ffffff',
@@ -84,9 +89,14 @@ export const confetti = {
     number: {
       value: 0,
     },
-    color: {
-      value: ['#00FFFC','#FC00FF','#fffc00']
-      // value: ['rgb(255,255,255,0.33)', 'rgb(255,255,255,0.66)', 'rgb(255,255,255,1)']
+    paint: {
+      fill: {
+        enable: true,
+        color: {
+          value: ['#00FFFC','#FC00FF','#fffc00']
+          // value: ['rgb(255,255,255,0.33)', 'rgb(255,255,255,0.66)', 'rgb(255,255,255,1)']
+        },
+      },
     },
     shape: {
       type: ['circle', 'square'],
@@ -200,8 +210,13 @@ export const snow = {
     },
   },
   particles: {
-    color: {
-      value: ['#ffffff', '#bcbcbc'],
+    paint: {
+      fill: {
+        enable: true,
+        color: {
+          value: ['#ffffff', '#bcbcbc'],
+        },
+      },
     },
     move: {
       direction: 'bottom',
@@ -245,8 +260,13 @@ export const stars = {
         value_area: 789.1476416322727,
       },
     },
-    color: {
-      value: '#ffffff',
+    paint: {
+      fill: {
+        enable: true,
+        color: {
+          value: '#ffffff',
+        },
+      },
     },
     shape: {
       type: 'circle',
@@ -350,9 +370,14 @@ export const fireworks = {
     number: {
       value: 0
     },
-    color: {
-      // value: ['#00FFFC','#FC00FF','#fffc00']
-      value: ['rgb(255,255,255,0.33)', 'rgb(255,255,255,0.66)', 'rgb(255,255,255,1)']
+    paint: {
+      fill: {
+        enable: true,
+        color: {
+          // value: ['#00FFFC','#FC00FF','#fffc00']
+          value: ['rgb(255,255,255,0.33)', 'rgb(255,255,255,0.66)', 'rgb(255,255,255,1)']
+        },
+      },
     },
     shape: {
       type: [
