@@ -217,6 +217,7 @@
 <script lang="ts" setup>
 import { computed, reactive, onMounted, ref } from "vue";
 import { onBeforeRouteLeave } from "vue-router";
+import { useEventListener } from "@vueuse/core";
 import { useDisplay } from "vuetify";
 import { useAppStore } from "@/store/app";
 
@@ -395,15 +396,14 @@ const split = () => {
 onBeforeRouteLeave((to, from, next) => {
   audio.value.oneMinuteWarning?.stop();
   audio.value.start?.stop();
-  document.removeEventListener("keydown", () => {}, true)
   reset();
   next();
 });
 
 // On component mount
 onMounted(() => {
-  // Add spacebar key press event
-  document.addEventListener("keydown", (event) => {
+  // Add spacebar key press event (removed automatically on unmount)
+  useEventListener(document, "keydown", (event) => {
     if (event.code === "Space") {
       !stopwatch.running ? start() : pause();
     }
