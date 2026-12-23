@@ -184,7 +184,8 @@
                 @change="
                   theme.global.name.value = theme.global.current.value.dark
                     ? 'light'
-                    : 'dark'
+                    : 'dark';
+                  ($event.target as HTMLElement).blur();
                 "
               >
               </v-switch>

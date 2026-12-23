@@ -20,6 +20,7 @@
     <!-- Toggle Timer View -->
     <v-switch
       v-model="stopwatch.animation"
+      @change="($event.target as HTMLElement).blur()"
       prepend-icon="mdi-adjust"
       style="position: fixed; top: 40px; right: 10px"
       class="pa-3"
@@ -217,6 +218,7 @@
 <script lang="ts" setup>
 import { computed, reactive, onMounted, ref } from "vue";
 import { onBeforeRouteLeave } from "vue-router";
+import { useEventListener } from "@vueuse/core";
 import { useDisplay } from "vuetify";
 import { useAppStore } from "@/store/app";
 
@@ -395,15 +397,14 @@ const split = () => {
 onBeforeRouteLeave((to, from, next) => {
   audio.value.oneMinuteWarning?.stop();
   audio.value.start?.stop();
-  document.removeEventListener("keydown", () => {}, true)
   reset();
   next();
 });
 
 // On component mount
 onMounted(() => {
-  // Add spacebar key press event
-  document.addEventListener("keydown", (event) => {
+  // Add spacebar key press event (removed automatically on unmount)
+  useEventListener(document, "keydown", (event) => {
     if (event.code === "Space") {
       if (!stopwatch.running) {
         start();

@@ -3,6 +3,7 @@
     <!-- Toggle Time View -->
     <v-switch
       v-model="time.animation"
+      @change="($event.target as HTMLElement).blur()"
       prepend-icon="mdi-adjust"
       style="position: fixed; top: 40px; right: 10px"
       class="pa-3"
@@ -266,6 +267,7 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { useAppStore } from "@/store/app";
 import { onBeforeRouteLeave } from "vue-router";
+import { useEventListener } from "@vueuse/core";
 import { useDisplay } from "vuetify";
 
 import { useSeoMeta } from '@unhead/vue'
@@ -521,15 +523,14 @@ onBeforeRouteLeave((to, from, next) => {
   audio.value.tenSecondWarning?.stop();
   audio.value.completed?.stop();
   audio.value.start?.stop();
-  document.removeEventListener("keydown", () => {}, true)
   reset();
   next();
 });
 
 // On component mount
 onMounted(() => {
-  // Add spacebar key press event
-  document.addEventListener("keydown", (event) => {
+  // Add spacebar key press event (removed automatically on unmount)
+  useEventListener(document, "keydown", (event) => {
     if (event.code === "Space") {
       if (time.totalSeconds <= 0) {
         dialog.value = true;
