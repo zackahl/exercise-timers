@@ -24,7 +24,7 @@
     "pinia": "^4.1.1",
     "roboto-fontface": "*",
     "vue": "^3.2.0",
-    "vue-router": "^4.0.0",
+    "vue-router": "^5.7.6",
     "vuetify": "^3.0.0"
   },
   "devDependencies": {
