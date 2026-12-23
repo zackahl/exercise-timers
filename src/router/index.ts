@@ -33,7 +33,7 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes,
-  scrollBehavior(to, from, savedPosition) {
+  scrollBehavior(to) {
     if (to.hash) {
       // scroll to anchor
       return {el: to.hash, behavior: 'smooth'}

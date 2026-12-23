@@ -405,7 +405,11 @@ onMounted(() => {
   // Add spacebar key press event
   document.addEventListener("keydown", (event) => {
     if (event.code === "Space") {
-      !stopwatch.running ? start() : pause();
+      if (!stopwatch.running) {
+        start();
+      } else {
+        pause();
+      }
     }
   });
   // Hide hint
